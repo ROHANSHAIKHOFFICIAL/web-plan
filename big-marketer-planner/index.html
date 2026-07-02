@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Big Marketer — Web Planning Studio</title>
+    <meta name="description" content="Professional web planning tool for Big Marketer - Requirement Gathering, Sitemap, Wireframing & Tech Stack">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <rect width="32" height="32" rx="8" fill="url(#logoGrad)"/>
+                        <path d="M8 16L14 10L20 16L14 22L8 16Z" fill="white" opacity="0.9"/>
+                        <path d="M14 16L20 10L26 16L20 22L14 16Z" fill="white" opacity="0.6"/>
+                        <defs><linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>
+                    </svg>
+                </div>
+                <span class="logo-text">Big Marketer</span>
+                <span class="logo-badge">Planning Studio</span>
+            </div>
+            <div class="header-actions">
+                <button class="btn-icon" id="themeToggle" title="Toggle Theme">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+                <button class="btn-primary" id="generateReport">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    Generate Report
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-steps">
+            <button class="progress-step active" data-step="1">
+                <span class="step-number">1</span>
+                <span class="step-label">Requirements</span>
+            </button>
+            <button class="progress-step" data-step="2">
+                <span class="step-number">2</span>
+                <span class="step-label">Sitemap</span>
+            </button>
+            <button class="progress-step" data-step="3">
+                <span class="step-number">3</span>
+                <span class="step-label">Wireframe</span>
+            </button>
+            <button class="progress-step" data-step="4">
+                <span class="step-number">4</span>
+                <span class="step-label">Tech Stack</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- ========== STEP 1: REQUIREMENT GATHERING ========== -->
+        <section class="form-section active" id="step1">
+            <div class="section-header">
+                <div class="section-icon" style="--accent: #6C5CE7;">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </div>
+                <div>
+                    <h2 class="section-title">Requirement Gathering</h2>
+                    <p class="section-desc">Define your project scope, goals, and target audience</p>
+                </div>
+            </div>
+
+            <!-- Project Overview -->
+            <div class="card">
+                <h3 class="card-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                    Project Overview
+                </h3>
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label for="projectName">Project / Business Name <span class="required">*</span></label>
+                        <input type="text" id="projectName" placeholder="e.g., Big Marketer Digital Agency" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="projectType">Website Type <span class="required">*</span></label>
+                        <select id="projectType" class="form-input">
+                            <option value="">Select type...</option>
+                            <option value="Corporate / Business">Corporate / Business</option>
+                            <option value="E-Commerce">E-Commerce</option>
+                            <option value="Portfolio">Portfolio</option>
+                            <option value="Landing Page">Landing Page</option>
+                            <option value="Blog / Content">Blog / Content</option>
+                            <option value="SaaS Platform">SaaS Platform</option>
+                            <option value="Marketplace">Marketplace</option>
+                            <option value="Social / Community">Social / Community</option>
+                            <option value="Educational / LMS">Educational / LMS</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="industry">Industry / Niche</label>
+                        <input type="text" id="industry" placeholder="e.g., Digital Marketing, Healthcare" class="form-input">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="projectDescription">Project Description</label>
+                        <textarea id="projectDescription" rows="4" placeholder="Briefly describe what your website should do, what problem it solves, and what makes it unique..." class="form-input"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="existingWebsite">Existing Website URL (if any)</label>
+                        <input type="url" id="existingWebsite" placeholder="https://example.com" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="deadline">Expected Launch Date</label>
+                        <input type="date" id="deadline" class="form-input">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Target Audience -->
+            <div class="card">
+                <h3 class="card-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    Target Audience
+                </h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="audienceAge">Age Group</label>
+                        <select id="audienceAge" class="form-input">
+                            <option value="">Select range...</option>
+                            <option value="18-24">18-24</option>
+                            <option value="25-34">25-34</option>
+                            <option value="35-44">35-44</option>
+                            <option value="45-54">45-54</option>
+                            <option value="55+">55+</option>
+                            <option value="All Ages">All Ages</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="audienceLocation">Geographic Location</label>
+                        <input type="text" id="audienceLocation" placeholder="e.g., Pakistan, Global, USA" class="form-input">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Audience Type</label>
+                        <div class="checkbox-grid">
+                            <label class="checkbox-card"><input type="checkbox" name="audienceType" value="B2B (Business)"><span class="checkbox-label">B2B (Business)</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="audienceType" value="B2C (Consumer)"><span class="checkbox-label">B2C (Consumer)</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="audienceType" value="Students"><span class="checkbox-label">Students</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="audienceType" value="Professionals"><span class="checkbox-label">Professionals</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="audienceType" value="Freelancers"><span class="checkbox-label">Freelancers</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="audienceType" value="Enterprise"><span class="checkbox-label">Enterprise</span></label>
+                        </div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="audiencePain">Audience Pain Points / Needs</label>
+                        <textarea id="audiencePain" rows="3" placeholder="What problems does your target audience face that your website will solve?" class="form-input"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Goals & KPIs -->
+            <div class="card">
+                <h3 class="card-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    Goals & KPIs
+                </h3>
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label>Primary Goals</label>
+                        <div class="checkbox-grid">
+                            <label class="checkbox-card"><input type="checkbox" name="goals" value="Lead Generation"><span class="checkbox-label">Lead Generation</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="goals" value="Online Sales"><span class="checkbox-label">Online Sales</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="goals" value="Brand Awareness"><span class="checkbox-label">Brand Awareness</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="goals" value="Content Publishing"><span class="checkbox-label">Content Publishing</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="goals" value="User Engagement"><span class="checkbox-label">User Engagement</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="goals" value="Customer Support"><span class="checkbox-label">Customer Support</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="goals" value="Portfolio Showcase"><span class="checkbox-label">Portfolio Showcase</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="goals" value="Community Building"><span class="checkbox-label">Community Building</span></label>
+                        </div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="kpis">Key Performance Indicators (KPIs)</label>
+                        <textarea id="kpis" rows="3" placeholder="e.g., 1000 monthly visitors, 5% conversion rate, 50 leads/month, 10 sales/day..." class="form-input"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Budget & Timeline -->
+            <div class="card">
+                <h3 class="card-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    Budget & Resources
+                </h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="budget">Estimated Budget Range</label>
+                        <select id="budget" class="form-input">
+                            <option value="">Select range...</option>
+                            <option value="Under $500">Under $500</option>
+                            <option value="$500 - $2,000">$500 - $2,000</option>
+                            <option value="$2,000 - $5,000">$2,000 - $5,000</option>
+                            <option value="$5,000 - $15,000">$5,000 - $15,000</option>
+                            <option value="$15,000 - $50,000">$15,000 - $50,000</option>
+                            <option value="$50,000+">$50,000+</option>
+                            <option value="Not Decided Yet">Not Decided Yet</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="timeline">Project Timeline</label>
+                        <select id="timeline" class="form-input">
+                            <option value="">Select timeline...</option>
+                            <option value="1-2 Weeks">1-2 Weeks</option>
+                            <option value="2-4 Weeks">2-4 Weeks</option>
+                            <option value="1-2 Months">1-2 Months</option>
+                            <option value="2-4 Months">2-4 Months</option>
+                            <option value="4-6 Months">4-6 Months</option>
+                            <option value="6+ Months">6+ Months</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Content Ready?</label>
+                        <div class="checkbox-grid">
+                            <label class="checkbox-card"><input type="checkbox" name="content" value="Logo & Branding"><span class="checkbox-label">Logo & Branding</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="content" value="Written Content"><span class="checkbox-label">Written Content</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="content" value="Images / Photos"><span class="checkbox-label">Images / Photos</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="content" value="Videos"><span class="checkbox-label">Videos</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="content" value="Product Data"><span class="checkbox-label">Product Data</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="content" value="Nothing Ready"><span class="checkbox-label">Nothing Ready</span></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Competitors & Inspiration -->
+            <div class="card">
+                <h3 class="card-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    Competitors & Inspiration
+                </h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="competitor1">Competitor Website 1</label>
+                        <input type="url" id="competitor1" placeholder="https://competitor1.com" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="competitor2">Competitor Website 2</label>
+                        <input type="url" id="competitor2" placeholder="https://competitor2.com" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="competitor3">Competitor Website 3</label>
+                        <input type="url" id="competitor3" placeholder="https://competitor3.com" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="inspiration">Inspiration / Reference Sites</label>
+                        <input type="text" id="inspiration" placeholder="Websites you admire..." class="form-input">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="competitorNotes">What do you like/dislike about competitors?</label>
+                        <textarea id="competitorNotes" rows="3" placeholder="Note specific features, designs, or approaches you want to replicate or avoid..." class="form-input"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Required -->
+            <div class="card">
+                <h3 class="card-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                    Features Required
+                </h3>
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label>Core Features</label>
+                        <div class="checkbox-grid wide">
+                            <label class="checkbox-card"><input type="checkbox" name="features" value="Contact Form"><span class="checkbox-label">Contact Form</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="features" value="Blog / News"><span class="checkbox-label">Blog / News</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="features" value="User Authentication"><span class="checkbox-label">User Authentication</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="features" value="Search Functionality"><span class="checkbox-label">Search Functionality</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="features" value="Newsletter Signup"><span class="checkbox-label">Newsletter Signup</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="features" value="Social Media Integration"><span class="checkbox-label">Social Media Integration</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="features" value="Live Chat / Chatbot"><span class="checkbox-label">Live Chat / Chatbot</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="features" value="Analytics Dashboard"><span class="checkbox-label">Analytics Dashboard</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="features" value="Payment Gateway"><span class="checkbox-label">Payment Gateway</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="features" value="Multi-language (i18n)"><span class="checkbox-label">Multi-language (i18n)</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="features" value="Admin Panel / CMS"><span class="checkbox-label">Admin Panel / CMS</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="features" value="SEO Optimization"><span class="checkbox-label">SEO Optimization</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="features" value="File Upload"><span class="checkbox-label">File Upload</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="features" value="Notifications (Email/Push)"><span class="checkbox-label">Notifications</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="features" value="API Integration"><span class="checkbox-label">API Integration</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="features" value="Maps / Location"><span class="checkbox-label">Maps / Location</span></label>
+                        </div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="additionalFeatures">Additional Features / Notes</label>
+                        <textarea id="additionalFeatures" rows="3" placeholder="Any custom features not listed above..." class="form-input"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-actions">
+                <div></div>
+                <button class="btn-primary btn-next" data-next="2">
+                    Next: Sitemap
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========== STEP 2: SITEMAP CREATION ========== -->
+        <section class="form-section" id="step2">
+            <div class="section-header">
+                <div class="section-icon" style="--accent: #00b894;">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                </div>
+                <div>
+                    <h2 class="section-title">Sitemap Creation</h2>
+                    <p class="section-desc">Define your website structure, pages, and navigation hierarchy</p>
+                </div>
+            </div>
+
+            <!-- Page Structure -->
+            <div class="card">
+                <h3 class="card-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    Primary Pages
+                </h3>
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label>Select Pages for Your Website</label>
+                        <div class="checkbox-grid wide">
+                            <label class="checkbox-card"><input type="checkbox" name="pages" value="Home" checked><span class="checkbox-label">🏠 Home</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="pages" value="About Us"><span class="checkbox-label">ℹ️ About Us</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="pages" value="Services"><span class="checkbox-label">⚙️ Services</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="pages" value="Products"><span class="checkbox-label">📦 Products</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="pages" value="Portfolio / Work"><span class="checkbox-label">💼 Portfolio / Work</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="pages" value="Blog"><span class="checkbox-label">📝 Blog</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="pages" value="Pricing"><span class="checkbox-label">💰 Pricing</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="pages" value="Contact"><span class="checkbox-label">📞 Contact</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="pages" value="FAQ"><span class="checkbox-label">❓ FAQ</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="pages" value="Testimonials"><span class="checkbox-label">⭐ Testimonials</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="pages" value="Team"><span class="checkbox-label">👥 Team</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="pages" value="Careers"><span class="checkbox-label">🎯 Careers</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="pages" value="Login / Register"><span class="checkbox-label">🔐 Login / Register</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="pages" value="Dashboard"><span class="checkbox-label">📊 Dashboard</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="pages" value="Terms & Privacy"><span class="checkbox-label">📋 Terms & Privacy</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="pages" value="404 Error"><span class="checkbox-label">🚫 404 Error</span></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Custom Pages -->
+            <div class="card">
+                <h3 class="card-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                    Custom Pages & Sub-pages
+                </h3>
+                <div class="dynamic-list" id="customPagesList">
+                    <div class="dynamic-item">
+                        <div class="form-grid" style="gap: 12px;">
+                            <div class="form-group">
+                                <label>Page Name</label>
+                                <input type="text" placeholder="e.g., Case Studies" class="form-input custom-page-name">
+                            </div>
+                            <div class="form-group">
+                                <label>Parent Page</label>
+                                <input type="text" placeholder="e.g., Services (or leave empty for top-level)" class="form-input custom-page-parent">
+                            </div>
+                            <div class="form-group">
+                                <label>Page Purpose</label>
+                                <input type="text" placeholder="Brief description..." class="form-input custom-page-desc">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-add" id="addCustomPage">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                    Add Custom Page
+                </button>
+            </div>
+
+            <!-- Navigation Structure -->
+            <div class="card">
+                <h3 class="card-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                    Navigation Structure
+                </h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="navStyle">Navigation Style</label>
+                        <select id="navStyle" class="form-input">
+                            <option value="">Select style...</option>
+                            <option value="Horizontal Top Bar">Horizontal Top Bar</option>
+                            <option value="Sidebar Navigation">Sidebar Navigation</option>
+                            <option value="Hamburger Menu">Hamburger Menu (Mobile-first)</option>
+                            <option value="Mega Menu">Mega Menu</option>
+                            <option value="Sticky Header">Sticky Header</option>
+                            <option value="Full-screen Overlay">Full-screen Overlay</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="footerSections">Footer Sections</label>
+                        <select id="footerSections" class="form-input" multiple size="4">
+                            <option value="Quick Links">Quick Links</option>
+                            <option value="Contact Info">Contact Info</option>
+                            <option value="Social Media">Social Media</option>
+                            <option value="Newsletter">Newsletter</option>
+                            <option value="Legal Links">Legal Links</option>
+                            <option value="Company Info">Company Info</option>
+                        </select>
+                        <small class="form-hint">Hold Ctrl/Cmd to select multiple</small>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="sitemapNotes">Additional Sitemap Notes</label>
+                        <textarea id="sitemapNotes" rows="3" placeholder="Any special requirements for page structure, user flows, or navigation..." class="form-input"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-actions">
+                <button class="btn-secondary btn-prev" data-prev="1">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                    Back
+                </button>
+                <button class="btn-primary btn-next" data-next="3">
+                    Next: Wireframe
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========== STEP 3: WIREFRAMING ========== -->
+        <section class="form-section" id="step3">
+            <div class="section-header">
+                <div class="section-icon" style="--accent: #fd79a8;">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2"/><rect x="6" y="6" width="5" height="4"/><rect x="13" y="6" width="5" height="4"/><rect x="6" y="12" width="12" height="6"/></svg>
+                </div>
+                <div>
+                    <h2 class="section-title">Wireframing</h2>
+                    <p class="section-desc">Define layout preferences, UI components, and design direction</p>
+                </div>
+            </div>
+
+            <!-- Design Style -->
+            <div class="card">
+                <h3 class="card-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+                    Design Style & Branding
+                </h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Design Aesthetic</label>
+                        <select id="designStyle" class="form-input">
+                            <option value="">Select style...</option>
+                            <option value="Modern & Minimal">Modern & Minimal</option>
+                            <option value="Bold & Vibrant">Bold & Vibrant</option>
+                            <option value="Corporate & Professional">Corporate & Professional</option>
+                            <option value="Creative & Artistic">Creative & Artistic</option>
+                            <option value="Dark & Elegant">Dark & Elegant</option>
+                            <option value="Playful & Fun">Playful & Fun</option>
+                            <option value="Luxury & Premium">Luxury & Premium</option>
+                            <option value="Glassmorphism">Glassmorphism</option>
+                            <option value="Neumorphism">Neumorphism</option>
+                            <option value="Flat Design">Flat Design</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="colorScheme">Preferred Color Scheme</label>
+                        <div class="color-picker-row">
+                            <div class="color-input-wrap">
+                                <label>Primary</label>
+                                <input type="color" id="colorPrimary" value="#6C5CE7" class="color-input">
+                            </div>
+                            <div class="color-input-wrap">
+                                <label>Secondary</label>
+                                <input type="color" id="colorSecondary" value="#00b894" class="color-input">
+                            </div>
+                            <div class="color-input-wrap">
+                                <label>Accent</label>
+                                <input type="color" id="colorAccent" value="#fd79a8" class="color-input">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="fontPreference">Typography Preference</label>
+                        <select id="fontPreference" class="form-input">
+                            <option value="">Select font style...</option>
+                            <option value="Sans-Serif (Modern)">Sans-Serif (Modern)</option>
+                            <option value="Serif (Classic)">Serif (Classic)</option>
+                            <option value="Monospace (Tech)">Monospace (Tech)</option>
+                            <option value="Mixed (Heading + Body)">Mixed (Heading + Body)</option>
+                            <option value="Custom / Brand Font">Custom / Brand Font</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="darkMode">Dark Mode Support?</label>
+                        <select id="darkMode" class="form-input">
+                            <option value="">Select...</option>
+                            <option value="Yes - Dark Only">Yes - Dark Only</option>
+                            <option value="Yes - Light/Dark Toggle">Yes - Light/Dark Toggle</option>
+                            <option value="No - Light Only">No - Light Only</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Layout Preferences -->
+            <div class="card">
+                <h3 class="card-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                    Layout Preferences
+                </h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="layoutType">Layout Type</label>
+                        <select id="layoutType" class="form-input">
+                            <option value="">Select layout...</option>
+                            <option value="Full-width Sections">Full-width Sections</option>
+                            <option value="Boxed / Contained">Boxed / Contained</option>
+                            <option value="Grid-based">Grid-based</option>
+                            <option value="Asymmetric / Creative">Asymmetric / Creative</option>
+                            <option value="Single Column">Single Column</option>
+                            <option value="Magazine Layout">Magazine Layout</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="responsiveReq">Responsive Requirements</label>
+                        <select id="responsiveReq" class="form-input">
+                            <option value="">Select approach...</option>
+                            <option value="Mobile-First">Mobile-First</option>
+                            <option value="Desktop-First">Desktop-First</option>
+                            <option value="All Devices Equal">All Devices Equal</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Homepage Sections -->
+            <div class="card">
+                <h3 class="card-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    Homepage Sections (in order)
+                </h3>
+                <div class="sortable-list" id="homepageSections">
+                    <div class="sortable-item" data-section="Hero Section">
+                        <span class="drag-handle">⋮⋮</span>
+                        <input type="checkbox" checked>
+                        <span>Hero Section (Banner / Slider)</span>
+                    </div>
+                    <div class="sortable-item" data-section="Services Overview">
+                        <span class="drag-handle">⋮⋮</span>
+                        <input type="checkbox" checked>
+                        <span>Services Overview</span>
+                    </div>
+                    <div class="sortable-item" data-section="About / Why Choose Us">
+                        <span class="drag-handle">⋮⋮</span>
+                        <input type="checkbox" checked>
+                        <span>About / Why Choose Us</span>
+                    </div>
+                    <div class="sortable-item" data-section="Portfolio / Case Studies">
+                        <span class="drag-handle">⋮⋮</span>
+                        <input type="checkbox">
+                        <span>Portfolio / Case Studies</span>
+                    </div>
+                    <div class="sortable-item" data-section="Testimonials">
+                        <span class="drag-handle">⋮⋮</span>
+                        <input type="checkbox" checked>
+                        <span>Testimonials</span>
+                    </div>
+                    <div class="sortable-item" data-section="Statistics / Counters">
+                        <span class="drag-handle">⋮⋮</span>
+                        <input type="checkbox">
+                        <span>Statistics / Counters</span>
+                    </div>
+                    <div class="sortable-item" data-section="Blog / Latest News">
+                        <span class="drag-handle">⋮⋮</span>
+                        <input type="checkbox">
+                        <span>Blog / Latest News</span>
+                    </div>
+                    <div class="sortable-item" data-section="Team Section">
+                        <span class="drag-handle">⋮⋮</span>
+                        <input type="checkbox">
+                        <span>Team Section</span>
+                    </div>
+                    <div class="sortable-item" data-section="Clients / Partners">
+                        <span class="drag-handle">⋮⋮</span>
+                        <input type="checkbox">
+                        <span>Clients / Partners Logos</span>
+                    </div>
+                    <div class="sortable-item" data-section="CTA (Call to Action)">
+                        <span class="drag-handle">⋮⋮</span>
+                        <input type="checkbox" checked>
+                        <span>CTA (Call to Action)</span>
+                    </div>
+                    <div class="sortable-item" data-section="Newsletter Signup">
+                        <span class="drag-handle">⋮⋮</span>
+                        <input type="checkbox">
+                        <span>Newsletter Signup</span>
+                    </div>
+                    <div class="sortable-item" data-section="Contact / Map">
+                        <span class="drag-handle">⋮⋮</span>
+                        <input type="checkbox">
+                        <span>Contact / Map Section</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Animations -->
+            <div class="card">
+                <h3 class="card-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    Animations & Interactions
+                </h3>
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label>Preferred Animations</label>
+                        <div class="checkbox-grid">
+                            <label class="checkbox-card"><input type="checkbox" name="animations" value="Scroll Animations"><span class="checkbox-label">Scroll Animations</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="animations" value="Hover Effects"><span class="checkbox-label">Hover Effects</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="animations" value="Page Transitions"><span class="checkbox-label">Page Transitions</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="animations" value="Parallax Scrolling"><span class="checkbox-label">Parallax Scrolling</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="animations" value="Loading Animations"><span class="checkbox-label">Loading Animations</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="animations" value="Micro-interactions"><span class="checkbox-label">Micro-interactions</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="animations" value="3D Elements"><span class="checkbox-label">3D Elements</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="animations" value="Minimal / No Animations"><span class="checkbox-label">Minimal / No Animations</span></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-actions">
+                <button class="btn-secondary btn-prev" data-prev="2">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                    Back
+                </button>
+                <button class="btn-primary btn-next" data-next="4">
+                    Next: Tech Stack
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========== STEP 4: TECH STACK SELECTION ========== -->
+        <section class="form-section" id="step4">
+            <div class="section-header">
+                <div class="section-icon" style="--accent: #0984e3;">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </div>
+                <div>
+                    <h2 class="section-title">Tech Stack Selection</h2>
+                    <p class="section-desc">Choose your frontend, backend, database, and deployment technologies</p>
+                </div>
+            </div>
+
+            <!-- Frontend -->
+            <div class="card">
+                <h3 class="card-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    Frontend Technology
+                </h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="frontendFramework">Framework / Library</label>
+                        <select id="frontendFramework" class="form-input">
+                            <option value="">Select framework...</option>
+                            <option value="React.js">React.js</option>
+                            <option value="Next.js">Next.js</option>
+                            <option value="Vue.js">Vue.js</option>
+                            <option value="Nuxt.js">Nuxt.js</option>
+                            <option value="Angular">Angular</option>
+                            <option value="Svelte / SvelteKit">Svelte / SvelteKit</option>
+                            <option value="Vanilla HTML/CSS/JS">Vanilla HTML/CSS/JS</option>
+                            <option value="WordPress">WordPress</option>
+                            <option value="Webflow">Webflow</option>
+                            <option value="Astro">Astro</option>
+                            <option value="Not Sure / Need Recommendation">Not Sure / Need Recommendation</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cssFramework">CSS Framework</label>
+                        <select id="cssFramework" class="form-input">
+                            <option value="">Select CSS approach...</option>
+                            <option value="Tailwind CSS">Tailwind CSS</option>
+                            <option value="Bootstrap">Bootstrap</option>
+                            <option value="Material UI">Material UI</option>
+                            <option value="Chakra UI">Chakra UI</option>
+                            <option value="Shadcn UI">Shadcn UI</option>
+                            <option value="Ant Design">Ant Design</option>
+                            <option value="Vanilla CSS / SCSS">Vanilla CSS / SCSS</option>
+                            <option value="Styled Components">Styled Components</option>
+                            <option value="Not Sure">Not Sure</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="stateManagement">State Management</label>
+                        <select id="stateManagement" class="form-input">
+                            <option value="">Select state mgmt...</option>
+                            <option value="Redux">Redux</option>
+                            <option value="Zustand">Zustand</option>
+                            <option value="Context API">Context API (React)</option>
+                            <option value="Pinia">Pinia (Vue)</option>
+                            <option value="MobX">MobX</option>
+                            <option value="Jotai / Recoil">Jotai / Recoil</option>
+                            <option value="None / Simple">None / Simple</option>
+                            <option value="Not Sure">Not Sure</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="animationLib">Animation Library</label>
+                        <select id="animationLib" class="form-input">
+                            <option value="">Select library...</option>
+                            <option value="Framer Motion">Framer Motion</option>
+                            <option value="GSAP">GSAP</option>
+                            <option value="AOS">AOS (Animate on Scroll)</option>
+                            <option value="Lottie">Lottie</option>
+                            <option value="Three.js">Three.js (3D)</option>
+                            <option value="CSS Animations Only">CSS Animations Only</option>
+                            <option value="None">None</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Backend -->
+            <div class="card">
+                <h3 class="card-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                    Backend Technology
+                </h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="backendLang">Backend Language / Framework</label>
+                        <select id="backendLang" class="form-input">
+                            <option value="">Select backend...</option>
+                            <option value="Node.js (Express)">Node.js (Express)</option>
+                            <option value="Node.js (Nest.js)">Node.js (Nest.js)</option>
+                            <option value="Python (Django)">Python (Django)</option>
+                            <option value="Python (FastAPI)">Python (FastAPI)</option>
+                            <option value="PHP (Laravel)">PHP (Laravel)</option>
+                            <option value="Ruby on Rails">Ruby on Rails</option>
+                            <option value="Java (Spring Boot)">Java (Spring Boot)</option>
+                            <option value="Go">Go</option>
+                            <option value=".NET / C#">.NET / C#</option>
+                            <option value="Serverless (AWS Lambda)">Serverless (AWS Lambda)</option>
+                            <option value="No Backend (Static)">No Backend (Static)</option>
+                            <option value="Headless CMS">Headless CMS</option>
+                            <option value="Not Sure">Not Sure</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="database">Database</label>
+                        <select id="database" class="form-input">
+                            <option value="">Select database...</option>
+                            <option value="PostgreSQL">PostgreSQL</option>
+                            <option value="MySQL">MySQL</option>
+                            <option value="MongoDB">MongoDB</option>
+                            <option value="Firebase Firestore">Firebase Firestore</option>
+                            <option value="Supabase">Supabase</option>
+                            <option value="Redis">Redis</option>
+                            <option value="SQLite">SQLite</option>
+                            <option value="PlanetScale">PlanetScale</option>
+                            <option value="No Database">No Database</option>
+                            <option value="Not Sure">Not Sure</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="apiStyle">API Style</label>
+                        <select id="apiStyle" class="form-input">
+                            <option value="">Select API style...</option>
+                            <option value="REST API">REST API</option>
+                            <option value="GraphQL">GraphQL</option>
+                            <option value="tRPC">tRPC</option>
+                            <option value="gRPC">gRPC</option>
+                            <option value="WebSocket">WebSocket (Real-time)</option>
+                            <option value="No API">No API Needed</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="authMethod">Authentication</label>
+                        <select id="authMethod" class="form-input">
+                            <option value="">Select auth...</option>
+                            <option value="JWT">JWT (JSON Web Token)</option>
+                            <option value="OAuth 2.0 / SSO">OAuth 2.0 / SSO</option>
+                            <option value="Firebase Auth">Firebase Auth</option>
+                            <option value="Auth0">Auth0</option>
+                            <option value="NextAuth / Clerk">NextAuth / Clerk</option>
+                            <option value="Session-based">Session-based</option>
+                            <option value="No Auth Needed">No Auth Needed</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DevOps & Hosting -->
+            <div class="card">
+                <h3 class="card-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+                    DevOps, Hosting & Deployment
+                </h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="hosting">Hosting Platform</label>
+                        <select id="hosting" class="form-input">
+                            <option value="">Select hosting...</option>
+                            <option value="Vercel">Vercel</option>
+                            <option value="Netlify">Netlify</option>
+                            <option value="AWS (EC2/S3/CloudFront)">AWS (EC2/S3/CloudFront)</option>
+                            <option value="Google Cloud">Google Cloud</option>
+                            <option value="DigitalOcean">DigitalOcean</option>
+                            <option value="Heroku">Heroku</option>
+                            <option value="Railway">Railway</option>
+                            <option value="Shared Hosting (cPanel)">Shared Hosting (cPanel)</option>
+                            <option value="VPS">VPS</option>
+                            <option value="Not Sure">Not Sure</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cicd">CI/CD Pipeline</label>
+                        <select id="cicd" class="form-input">
+                            <option value="">Select CI/CD...</option>
+                            <option value="GitHub Actions">GitHub Actions</option>
+                            <option value="GitLab CI/CD">GitLab CI/CD</option>
+                            <option value="Jenkins">Jenkins</option>
+                            <option value="Vercel Auto-deploy">Vercel Auto-deploy</option>
+                            <option value="Docker + K8s">Docker + Kubernetes</option>
+                            <option value="No CI/CD">No CI/CD Needed</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="versionControl">Version Control</label>
+                        <select id="versionControl" class="form-input">
+                            <option value="">Select VCS...</option>
+                            <option value="GitHub">GitHub</option>
+                            <option value="GitLab">GitLab</option>
+                            <option value="Bitbucket">Bitbucket</option>
+                            <option value="Azure DevOps">Azure DevOps</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="monitoring">Monitoring & Analytics</label>
+                        <select id="monitoring" class="form-input">
+                            <option value="">Select tools...</option>
+                            <option value="Google Analytics">Google Analytics</option>
+                            <option value="Mixpanel">Mixpanel</option>
+                            <option value="Sentry (Error Tracking)">Sentry (Error Tracking)</option>
+                            <option value="Hotjar (Heatmaps)">Hotjar (Heatmaps)</option>
+                            <option value="Custom Dashboard">Custom Dashboard</option>
+                            <option value="Not Sure">Not Sure</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Third-party Integrations -->
+            <div class="card">
+                <h3 class="card-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                    Third-party Integrations
+                </h3>
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label>Select Required Integrations</label>
+                        <div class="checkbox-grid wide">
+                            <label class="checkbox-card"><input type="checkbox" name="integrations" value="Stripe / Payment"><span class="checkbox-label">💳 Stripe / Payment</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="integrations" value="Google Maps"><span class="checkbox-label">🗺️ Google Maps</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="integrations" value="SendGrid / Email"><span class="checkbox-label">📧 SendGrid / Email</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="integrations" value="Twilio / SMS"><span class="checkbox-label">📱 Twilio / SMS</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="integrations" value="AWS S3 / CloudStorage"><span class="checkbox-label">☁️ Cloud Storage</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="integrations" value="Social Login (Google/FB)"><span class="checkbox-label">🔐 Social Login</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="integrations" value="WhatsApp API"><span class="checkbox-label">💬 WhatsApp API</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="integrations" value="CRM (HubSpot/Salesforce)"><span class="checkbox-label">📊 CRM Integration</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="integrations" value="Zapier / Automation"><span class="checkbox-label">⚡ Zapier / Automation</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="integrations" value="AI / ChatGPT"><span class="checkbox-label">🤖 AI / ChatGPT</span></label>
+                        </div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="otherIntegrations">Other Integrations / Notes</label>
+                        <textarea id="otherIntegrations" rows="3" placeholder="Any other third-party services or APIs you need..." class="form-input"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEO & Performance -->
+            <div class="card">
+                <h3 class="card-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    SEO & Performance
+                </h3>
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label>SEO Requirements</label>
+                        <div class="checkbox-grid">
+                            <label class="checkbox-card"><input type="checkbox" name="seo" value="Meta Tags & Open Graph"><span class="checkbox-label">Meta Tags & OG</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="seo" value="Schema Markup"><span class="checkbox-label">Schema Markup</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="seo" value="XML Sitemap"><span class="checkbox-label">XML Sitemap</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="seo" value="Image Optimization"><span class="checkbox-label">Image Optimization</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="seo" value="Core Web Vitals"><span class="checkbox-label">Core Web Vitals</span></label>
+                            <label class="checkbox-card"><input type="checkbox" name="seo" value="SSR / SSG"><span class="checkbox-label">SSR / SSG</span></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-actions">
+                <button class="btn-secondary btn-prev" data-prev="3">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                    Back
+                </button>
+                <button class="btn-primary btn-generate" id="generateReportBtn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    Generate Professional Report
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Report Modal -->
+    <div class="modal-overlay" id="reportModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>📄 Professional Web Planning Report</h2>
+                <div class="modal-actions">
+                    <button class="btn-icon" id="copyReport" title="Copy to Clipboard">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    </button>
+                    <button class="btn-icon" id="printReport" title="Print / Save as PDF">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                    </button>
+                    <button class="btn-icon" id="closeModal" title="Close">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body" id="reportContent">
+                <!-- Report will be generated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <span id="toastMessage">Copied to clipboard!</span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
